@@ -1,0 +1,10 @@
+# 开发编年史 Index
+
+> 最新在前；一行一迭代；状态：✅ 完成 / 🚧 进行中 / ⚠️ 阻塞。
+
+| 日期 | 功能 | 一句话 | 状态 | 文档 |
+|---|---|---|---|---|
+| 2026-12-10 | 开工规划 | agent-forge v0.1.0：日志簿并入，新增 kickoff 技能（拆解、探索、评审、计划）；待安装试用 | 🚧 待试用 | features/kickoff-planning.md |
+| 2026-11-22 | 文档规范 | 吸收成熟范式：补 README + 写作风格层 + 模板升级（TL;DR/状态/最新在前） | 🚧 待复验 | features/docs-style.md |
+| 2026-11-22 | 核心机制 | v0.2：git 迭代闭环、active.md 超长自检、自举日志簿 | 🚧 待复验 | features/logbook-core.md |
+| 2026-11-22 | 插件奠基 | 调研各家工作流 → 设计决策 → v0.1 实现并三项验收通过 | ✅ | features/plugin-bootstrap.md |

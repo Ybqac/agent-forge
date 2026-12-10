@@ -1,0 +1,26 @@
+# Product
+Last updated: 2026-12-10
+
+## Why
+The owner plans features and projects with coding agents and kept hitting three problems: models return the most common answer from their training data; agents patch instead of restructuring, which piles up; and the reasoning behind a proposed design is a black box. Long tasks also lost context across sessions.
+
+## What
+`agent-forge` — one plugin for ZCode and Cursor with two skills:
+- `kickoff` (`/kickoff`) — decompose a request into numbered features and classified decision points, send low-cost explorers after structurally different approaches, measure what can be measured with throwaway prototypes, write a review the owner decides on, then an implementation plan.
+- `agent-doc` (with `/log:*` and hooks) — two doc trees per project: `.agent_doc/` (agent memory, English, injected at session start) and `.doc/` (human chronicle, Chinese, one living document per feature).
+
+## Users
+Solo developer (the owner), personal use first.
+
+## Goals
+- The owner decides what is theirs to decide; measurement decides what can be measured; convention covers the rest.
+- White box: every brief, every raw report and every assumption is on disk and reviewable.
+- Widen the solution space before choosing: name the default answer, then look past it.
+- Opt-in only for the logbook: a project participates iff `.agent_doc/` exists; hooks are silent no-ops otherwise.
+- Token economy: cheap models explore, the main model orchestrates and verifies.
+
+## Non-goals
+- Not a full spec-driven framework: kickoff produces three documents and stops; it does not run an implementation pipeline.
+- Not autonomous: explorers widen the space, they never decide. Nothing is implemented during a kickoff.
+- No modification of ZCode's or Cursor's built-in behavior or files.
+- Cursor hooks: not ported.

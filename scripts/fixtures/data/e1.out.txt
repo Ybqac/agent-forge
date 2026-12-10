@@ -1,0 +1,4 @@
+run 1: compose=0.91s reencode=8.52s
+run 2: compose=0.88s reencode=8.31s
+run 3: compose=0.90s reencode=8.44s
+input: two 5s 720p clips, Chrome 131, Windows 11
