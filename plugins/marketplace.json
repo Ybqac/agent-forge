@@ -4,14 +4,14 @@
     {
       "name": "agent-forge",
       "source": "./agent-forge",
-      "version": "0.1.0",
-      "description": "Kickoff planning before any code: decompose a feature or project, send low-cost explorers after structurally different approaches (measured with throwaway prototypes), and hand the owner a review to decide on. Bundles the Agent Logbook (.agent_doc/ + .doc/).",
+      "version": "0.2.0",
+      "description": "Kickoff planning before any code: decompose a feature or project, send low-cost explorers after structurally different approaches (measured with throwaway prototypes), and hand the owner a review to decide on. Bundles the Agent Logbook (.agent_doc/ + .doc/) with a mistake notebook, so a correction is not repeated.",
       "displayName": "Agent Forge",
       "displayName_i18n": {
         "zh-CN": "Agent Forge（开工规划）"
       },
       "description_i18n": {
-        "zh-CN": "开工规划：先拆解需求，再派低成本探索者寻找结构不同的做法（用一次性原型实测），最后交一份由你敲定的方案评审。内含开发日志簿（.agent_doc/ 持久上下文 + .doc/ 迭代编年）。"
+        "zh-CN": "开工规划：先拆解需求，再派低成本探索者寻找结构不同的做法（用一次性原型实测），最后交一份由你敲定的方案评审。内含开发日志簿（.agent_doc/ 持久上下文 + .doc/ 迭代编年）和错题本，你纠正过的错不再重犯。"
       },
       "category": "developer-tools"
     }

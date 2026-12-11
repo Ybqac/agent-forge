@@ -10,7 +10,7 @@ Two audiences: `.agent_doc/` is for agents (English, terse); `.doc/` is for the 
 
 ## Reading protocol (token economy)
 
-1. Start from what the SessionStart hook injected: `INDEX.md` + `active.md`. If the workspace has a `.agent_doc/` but nothing was injected (a host without the plugin's hooks, such as Cursor, or hooks disabled), read those two files yourself first.
+1. Start from what the SessionStart hook injected: `INDEX.md` + `active.md` + the active rules of `learnings.md`. If the workspace has a `.agent_doc/` but nothing was injected (a host without the plugin's hooks, such as Cursor, or hooks disabled), read those two files yourself first, then the `status: active` entries of `learnings.md` if it exists.
 2. Open other `.agent_doc/` files **only when the task needs them**, as directed by INDEX.md.
 3. Do not re-scan the repository to answer questions that `active.md` / `architecture.md` already answer. Only re-read code when a doc is stale (check its "Last updated" header) or the task actually edits that code.
 
@@ -39,6 +39,7 @@ Two audiences: `.agent_doc/` is for agents (English, terse); `.doc/` is for the 
 | `.doc/features/<slug>.md` | One living document per feature/effort | Every iteration on it | zh-CN | — |
 | `plans/<slug>/state.md` | One kickoff's working state: phase, budget used, open decisions. Not injected | At every kickoff phase change (the `kickoff` skill) | EN | ~40 lines |
 | `plans/<slug>/briefs/`, `reports/`, `spikes/` | What explorers were asked, what they answered, throwaway prototypes | During a `/kickoff` | mixed | — |
+| `learnings.md` | The mistake notebook: corrections the owner gave. Each entry heading is the rule | When the owner corrects you, or a check shows an earlier judgement was wrong (`learnings` skill) | mixed | 15 active rules |
 
 ## Writing protocol
 
@@ -51,6 +52,8 @@ Two audiences: `.agent_doc/` is for agents (English, terse); `.doc/` is for the 
   Consequences: <1-2 lines>
   ```
   Decisions the owner makes in a `/kickoff` review are recorded here too — one entry per decision, citing the review document.
+
+- **The owner corrects your reasoning** — right away, not at the end of the work: record it in `learnings.md` with the `learnings` skill.
 
 - **Finishing a unit of work** (Stop-hook reminder, `/log:session`, or your own judgment):
   1. Update `active.md`: rewrite the *Current focus / Recent changes / Next steps / Gotchas* sections and its "Last updated" header; the file starts with `> TL;DR：<当前进展一行说清>`. If it exceeds ~120 lines, move the older "Recent changes" into `archive/<YYYY-MM>.md` and leave a one-line pointer.

@@ -1,5 +1,5 @@
 # Conventions
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 ## Doc style (v0.3, distilled from mature practice — full rules in the agent-doc skill)
 - One job per file; split mixed-content files and link from INDEX.md (Diátaxis).
@@ -14,6 +14,7 @@ Last updated: 2026-12-10
 ## File budgets
 - `INDEX.md` ≤ ~40 lines; `active.md` ≤ ~120 lines (SessionStart warns beyond this); other files "small enough to skim".
 - Injection caps: INDEX ≤2500 chars, active ≤9000 chars.
+- `learnings.md`: at most 15 active rules are injected (≤2500 chars); candidates and retired entries cost no context.
 
 ## Chronickle rules
 - `.doc/` is append-only; never rewrite or delete past iteration entries; corrections go in a new entry.
@@ -26,8 +27,9 @@ Last updated: 2026-12-10
 - Never commit or push without user consent.
 
 ## Development
-- Before a version bump, all of these must pass: `node scripts/validate.mjs`, `node --test scripts/check-review.test.mjs`, `node scripts/smoke-test-hooks.mjs`.
+- Before a version bump, all of these must pass: `node scripts/validate.mjs`, `node --test scripts/check-review.test.mjs scripts/hooks-json.test.mjs`, `node scripts/smoke-test-hooks.mjs`.
 - Every hook behavior change keeps a regression case in `scripts/smoke-test-hooks.mjs`. The test runs in a private temp sandbox and must never touch the real hook state directory.
+- Every matcher in `hooks.json` is exercised by samples in `scripts/hooks-json.test.mjs`, in the JSON-wrapped form ZCode tests it against.
 - Every new check in `check-review.mjs` gets a case in `scripts/check-review.test.mjs`: a good fixture that must pass, and a broken fixture that must fail.
 - A version bump touches four files: both `plugin.json` manifests and both `marketplace.json` files. `validate.mjs` compares them.
 - Agent bodies live in `agents-zcode/`; `node scripts/validate.mjs --fix-agents` copies them into `agents-cursor/`.

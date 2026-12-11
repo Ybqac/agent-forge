@@ -13,6 +13,19 @@
         ]
       }
     ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "(?<!对)不对|错了|不是这样|想错|搞错|弄错|理解错|不应该|[Ww]hy did you|that'?s wrong|[Ww]rong|[Ii]ncorrect|don'?t do that|[Ss]top doing",
+        "hooks": [
+          {
+            "type": "process",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks-zcode/scripts/correction-nudge.mjs"],
+            "timeoutMs": 10000
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Edit|Write|ApplyPatch",

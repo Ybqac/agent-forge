@@ -45,8 +45,21 @@ Read order: active.md → (on demand) tech.md / architecture.md / conventions.md
 - architecture.md — modules, data flow, patterns
 - conventions.md — naming, style, tests, commits
 - decisions.md — ADR-lite, append-only
+- learnings.md — the mistake notebook: corrections the owner gave (active rules are injected)
 - product.md — why this exists, users, goals, non-goals
 - archive/ — overflowed active.md snapshots
+```
+
+`learnings.md` starts empty; entries are added when the owner corrects the agent (`learnings` skill):
+
+```
+# Learnings — corrections the owner gave
+Last updated: YYYY-MM-DD
+> The active rules below are injected at every session start (ZCode) or read at the start of a task (Cursor).
+
+## Entries
+
+## Retired
 ```
 
 `active.md`:

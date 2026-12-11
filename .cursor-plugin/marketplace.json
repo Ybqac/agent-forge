@@ -5,14 +5,14 @@
     "email": "137890469+Ybqac@users.noreply.github.com"
   },
   "metadata": {
-    "description": "Kickoff planning plus the Agent Logbook, packaged for ZCode and Cursor.",
-    "version": "0.1.0"
+    "description": "Kickoff planning plus the Agent Logbook and its mistake notebook, packaged for ZCode and Cursor.",
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "agent-forge",
       "source": "./plugins/agent-forge",
-      "description": "Kickoff planning before any code: decompose a feature or project, send low-cost explorers after structurally different approaches (measured with throwaway prototypes), and hand the owner a review to decide on. Bundles the Agent Logbook (.agent_doc/ + .doc/)."
+      "description": "Kickoff planning before any code: decompose a feature or project, send low-cost explorers after structurally different approaches (measured with throwaway prototypes), and hand the owner a review to decide on. Bundles the Agent Logbook (.agent_doc/ + .doc/) with a mistake notebook, so a correction is not repeated."
     }
   ]
 }

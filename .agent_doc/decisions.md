@@ -1,5 +1,5 @@
 # Decisions (ADR-lite, append-only)
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 ### 2026-11-22 — Plugin, not a bare skill
 Context: needed SessionStart auto-injection + slash commands; skills alone provide neither, and config-file hooks are disabled by default.
@@ -67,3 +67,23 @@ Consequences: review documents keep fixed Chinese headings; the judge and the re
 Context: the two hosts' hook contracts differ, and Cursor is not installed on the dev machine.
 Decision: Cursor gets skills, commands and agents only. Where hooks are absent, the `agent-doc` skill tells the agent to read and update the logbook itself.
 Consequences: no auto-injection and no stop reminder in Cursor.
+
+### 2026-12-11 — The mistake notebook: three gates, three tiers (v0.2.0)
+Context: the owner asked that a logic error they explicitly corrected be recorded like a mistake notebook, with the boundary confirmed first and taken from open-source practice. Read first-hand: continual-learning (cursor/plugins), superpowers, gstack `/learn`, and the Claude Code, Cursor and Kiro docs.
+Decision: a correction is recorded only when it corrects a judgement the agent made, will recur, and was not already written down in the code, the docs or a convention (a rule that was written down and ignored is a recurrence). The owner's explicit corrections and review overturns are `active` at once. Reverts without a reason, errors caught by a check and errors the agent finds itself are `candidate`: written, not injected, waiting for the owner. Only the project's `.agent_doc/learnings.md` is written.
+Consequences: nothing is asked — an unclear case becomes a candidate; every code, assumption, process and environment correction is in scope; only the owner makes an entry active.
+
+### 2026-12-11 — The entry heading is the injected rule
+Context: a separately maintained list of rules would drift away from the entries it summarises.
+Decision: each entry is `### Lnnn · <rule>` followed by a `status:` line. `session-start.mjs` extracts the `active` headings mechanically (15 at most, 2500 chars) and reports an entry that has no status line instead of dropping it silently.
+Consequences: the heading states what to do, not what went wrong; candidates and retired entries cost no context.
+
+### 2026-12-11 — A keyword nudge when the owner's message looks like a correction
+Context: a correction is easy to notice and easy to forget to record. ZCode's core tests a `UserPromptSubmit` matcher with `new RegExp` over the wrapped prompt and injects the hook's `additionalContext` (read in `zcode.cjs`: `qMo`, `T4a`).
+Decision: a matcher on correction phrases (不对, 错了, 想错, wrong …) runs `correction-nudge.mjs`, which emits one line pointing at the `learnings` skill. The Stop reminder carries the same reminder.
+Consequences: detection is a keyword heuristic — a correction phrased another way is caught only by the skill's description and the Stop reminder. Not ported to Cursor, and not yet seen in a live session.
+
+### 2026-12-11 — No global notebook, no retirement by age
+Context: the owner chose project scope only.
+Decision: a clearly cross-project entry is flagged `applies-beyond-project: true` and listed for the owner; the agent never writes outside the project. An entry retires only when absorbed elsewhere, dropped by the owner, stale (a path that no longer exists) or contradicted by another active rule — the two flags gstack's `/learn` uses.
+Consequences: the same lesson may have to be given once per project; at two recurrences the rule is strengthened instead of repeated louder.

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Smoke test for the Agent Logbook hook scripts.
-// Adapted from agent-logbook v0.3.0's smoke-test.mjs: the same twelve cases. The fake project and
-// the hook state directory now live in a private temp folder, so a run touches neither the
-// repository nor the markers of sessions that happen to be open.
+// Adapted from agent-logbook v0.3.0's smoke-test.mjs: the same twelve cases, plus the learnings.md
+// and correction-nudge cases of v0.2.0. The fake project and the hook state directory now live in a
+// private temp folder, so a run touches neither the repository nor the markers of sessions that
+// happen to be open.
 // Run: node scripts/smoke-test-hooks.mjs
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -113,6 +114,7 @@ try {
   check("stop-check: requests log update once (block + reason)",
     parsed.decision === "block" && /active\.md/.test(parsed.reason), r.stdout.slice(0, 200));
   check("stop-check: .logging marker set", markers().includes("smoke-1.logging"), JSON.stringify(markers()));
+  check("stop-check: reminder names learnings.md", /learnings\.md/.test(parsed.reason));
 
   r = run("stop-check.mjs");
   check("stop-check: second stop is silent (no loop) and resets state",
@@ -130,6 +132,60 @@ try {
   r = run("stop-check.mjs");
   check("full loop: after logging, stop passes silently with clean state",
     r.status === 0 && r.stdout === "" && markers().length === 0, JSON.stringify(markers()));
+
+  // --- learnings.md rules in the session-start injection (v0.2) ---
+  setup();
+  const learningsFile = path.join(proj, ".agent_doc", "learnings.md");
+  r = run("session-start.mjs");
+  parsed = parse(r);
+  let ctx = parsed.hookSpecificOutput?.additionalContext || "";
+  check("session-start: names the learnings skill while learnings.md is absent",
+    /`learnings` skill/.test(ctx) && !ctx.includes("rules in force"), r.stdout.slice(0, 200));
+
+  fs.writeFileSync(learningsFile, [
+    "# Learnings — corrections the owner gave",
+    "## Entries",
+    "### L001 · Quote the owner verbatim, never paraphrase",
+    "status: active",
+    "kind: process",
+    "### L002 · Set a timeout on every curl in a brief",
+    "status: candidate",
+    "kind: process",
+    "### L003 · A rule the owner dropped",
+    "status: retired",
+    "kind: code",
+    "### L004 · Heading without a status line",
+    "kind: code",
+    "",
+  ].join("\n"));
+  r = run("session-start.mjs");
+  parsed = parse(r);
+  ctx = parsed.hookSpecificOutput?.additionalContext || "";
+  check("session-start: injects the active rules of learnings.md",
+    ctx.includes("rules in force") && ctx.includes("- [L001] Quote the owner verbatim"), r.stdout.slice(-300));
+  check("session-start: candidates and retired entries are not injected",
+    !ctx.includes("L002") && !ctx.includes("L003"), r.stdout.slice(-300));
+  check("session-start: an entry without a status line is reported, not injected",
+    /L004: no status line/.test(ctx) && !ctx.includes("[L004]"), r.stdout.slice(-300));
+
+  fs.writeFileSync(learningsFile, ["## Entries", ...Array.from({ length: 16 }, (_, i) =>
+    `### L${String(i + 1).padStart(3, "0")} · Rule number ${i + 1}\nstatus: active`)].join("\n"));
+  r = run("session-start.mjs");
+  parsed = parse(r);
+  ctx = parsed.hookSpecificOutput?.additionalContext || "";
+  check("session-start: injects at most 15 rules and counts the rest",
+    ctx.includes("[L015]") && !ctx.includes("[L016]") && /1 more not injected/.test(ctx), r.stdout.slice(-300));
+  fs.rmSync(learningsFile);
+
+  // --- correction nudge (UserPromptSubmit) ---
+  r = run("correction-nudge.mjs", { stdin: JSON.stringify({ hook_event_name: "UserPromptSubmit", prompt: "不对" }) });
+  parsed = parse(r);
+  check("correction-nudge: reminds to record in a project with .agent_doc",
+    parsed.hookSpecificOutput?.hookEventName === "UserPromptSubmit" &&
+    /learnings\.md/.test(parsed.hookSpecificOutput?.additionalContext || ""), r.stdout.slice(0, 200));
+
+  r = run("correction-nudge.mjs", { project: path.join(proj, "src"), stdin: "not json at all" });
+  check("correction-nudge: silent without .agent_doc", r.status === 0 && r.stdout === "", r.stdout);
 } finally {
   fs.rmSync(sandbox, { recursive: true, force: true });
 }

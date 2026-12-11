@@ -38,7 +38,8 @@ process.stdout.write(
       "(2) append a dated iteration entry (written in Chinese) to the matching file under .doc/features/ " +
       "(create it with a short 背景 section if this is a new feature) and add one line to .doc/INDEX.md; " +
       "(3) record any significant decision in .agent_doc/decisions.md; " +
-      "(4) if the project uses git, suggest to the user one commit for this iteration — code + .doc/ + .agent_doc/ changes together — so each iteration is a single reviewable diff (commit only with the user's consent). " +
+      "(4) if the project uses git, suggest to the user one commit for this iteration — code + .doc/ + .agent_doc/ changes together — so each iteration is a single reviewable diff (commit only with the user's consent); " +
+      "(5) if the owner corrected your reasoning during this session and it is not in .agent_doc/learnings.md yet, add it with the learnings skill. " +
       "Follow the agent-doc skill formats, keep it concise, then finish.",
   })
 );

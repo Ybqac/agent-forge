@@ -1,13 +1,14 @@
 # Product
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 ## Why
-The owner plans features and projects with coding agents and kept hitting three problems: models return the most common answer from their training data; agents patch instead of restructuring, which piles up; and the reasoning behind a proposed design is a black box. Long tasks also lost context across sessions.
+The owner plans features and projects with coding agents and kept hitting four problems: models return the most common answer from their training data; agents patch instead of restructuring, which piles up; the reasoning behind a proposed design is a black box; and a logic error the owner had explicitly corrected comes back in the next session. Long tasks also lost context across sessions.
 
 ## What
-`agent-forge` — one plugin for ZCode and Cursor with two skills:
+`agent-forge` — one plugin for ZCode and Cursor with three skills:
 - `kickoff` (`/kickoff`) — decompose a request into numbered features and classified decision points, send low-cost explorers after structurally different approaches, measure what can be measured with throwaway prototypes, write a review the owner decides on, then an implementation plan.
 - `agent-doc` (with `/log:*` and hooks) — two doc trees per project: `.agent_doc/` (agent memory, English, injected at session start) and `.doc/` (human chronicle, Chinese, one living document per feature).
+- `learnings` (with `/log:correction`) — the mistake notebook `.agent_doc/learnings.md`: corrections the owner gave, with the rules in force injected at session start.
 
 ## Users
 Solo developer (the owner), personal use first.
@@ -16,6 +17,7 @@ Solo developer (the owner), personal use first.
 - The owner decides what is theirs to decide; measurement decides what can be measured; convention covers the rest.
 - White box: every brief, every raw report and every assumption is on disk and reviewable.
 - Widen the solution space before choosing: name the default answer, then look past it.
+- A correction is not needed twice: it is recorded at the moment it is given, in the project, behind a boundary the owner confirmed.
 - Opt-in only for the logbook: a project participates iff `.agent_doc/` exists; hooks are silent no-ops otherwise.
 - Token economy: cheap models explore, the main model orchestrates and verifies.
 
@@ -24,3 +26,4 @@ Solo developer (the owner), personal use first.
 - Not autonomous: explorers widen the space, they never decide. Nothing is implemented during a kickoff.
 - No modification of ZCode's or Cursor's built-in behavior or files.
 - Cursor hooks: not ported.
+- No notebook outside the project: cross-project entries are listed for the owner and never written elsewhere.

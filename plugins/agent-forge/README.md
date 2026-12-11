@@ -8,6 +8,7 @@
 |---|---|---|
 | `kickoff` | `/kickoff <需求>` | 拆解需求、探索多种做法、写评审由你敲定、出实施计划 |
 | `agent-doc` | `/log:init`、`/log:session`、`/log:refresh` | `.agent_doc/`（agent 记忆）+ `.doc/`（中文迭代编年） |
+| `learnings` | 自动触发；`/log:correction` 手动 | 错题本 `.agent_doc/learnings.md`：你纠正过的逻辑记下来，生效的规则开会话时注入 |
 
 子 agent：`forge-scout`（只读调研）、`forge-spiker`（一次性原型）、`forge-judge`（独立评审）。
 
@@ -19,7 +20,7 @@
 ## 目录
 
 ```
-skills/          两个技能（两端通用）
+skills/          三个技能（两端通用）
 commands/        /kickoff 与 /log:*（两端通用）
 agents-zcode/    ZCode 子 agent（绑定了模型）
 agents-cursor/   Cursor 子 agent（默认跟随主对话的模型）

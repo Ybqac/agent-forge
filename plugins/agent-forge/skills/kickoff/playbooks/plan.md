@@ -66,4 +66,4 @@ Per the agent-doc skill: the ADRs (step 2), an iteration entry in `.doc/features
 
 Kickoff ends when the plan is accepted. Tell the owner the plan is ready and what the first task is. Implementing is a new piece of work they start on purpose.
 
-Whoever implements works under the 实施契约: when the same place deviates from a chosen decision twice, they stop and report. They do not patch around it.
+Whoever implements works under the 实施契约: when the same place deviates from a chosen decision twice, they stop and report. They do not patch around it. A deviation that comes from misreading a decision is a correction: record it in `.agent_doc/learnings.md` with the `learnings` skill.

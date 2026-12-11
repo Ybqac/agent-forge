@@ -10,7 +10,7 @@ The skill behaves the same in both hosts. What differs is where the explorers li
 | Listed in the session as | `agent-forge:forge-scout` and the like | subagents named `forge-scout` and the like |
 | Model | pinned per agent (`model`, `thoughtLevel`) | `inherit`, unless the owner sets a model |
 | Read-only | by instruction only | `readonly: true` on scout and judge (enforced) |
-| Logbook hooks (inject at start, remind at stop) | yes (`hooks-zcode/`) | no |
+| Logbook hooks (inject at start, nudge on a correction, remind at stop) | yes (`hooks-zcode/`) | no |
 
 ZCode's guide describes a plugin's `agents` as "recorded but not executed", yet plugin agents do appear as agent types in practice — the official plugins ship them the same way. Do not assume: check the session's list.
 
@@ -30,7 +30,7 @@ Look at the session's agent list.
 
 ## Logbook in Cursor
 
-There are no hooks, so nothing is injected at session start. If the workspace has `.agent_doc/`, read `INDEX.md` and `active.md` yourself before Phase 1, and update them yourself at the end of Phase 4. The agent-doc skill describes the format.
+There are no hooks, so nothing is injected at session start. If the workspace has `.agent_doc/`, read `INDEX.md` and `active.md` yourself before Phase 1, and update them yourself at the end of Phase 4. The agent-doc skill describes the format. A correction is noticed only by the `learnings` skill, and its rules are read, not injected: read the `status: active` entries of `learnings.md` with the other two files.
 
 ## Commands
 

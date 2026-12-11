@@ -272,6 +272,19 @@ function checkHooks(zcode) {
   let scriptCount = 0;
   for (const event of events) {
     for (const group of hooks.hooks[event]) {
+      // An invalid matcher never matches and fails silently, so it must at least compile; and a
+      // UserPromptSubmit hook without a matcher would spawn on every prompt.
+      if (group.matcher === undefined) {
+        check(`hooks.json: ${event} has a matcher`, event !== "UserPromptSubmit", "without one it would run on every prompt");
+      } else {
+        let compiles = true;
+        try {
+          new RegExp(group.matcher);
+        } catch {
+          compiles = false;
+        }
+        check(`hooks.json: ${event} matcher compiles`, compiles, group.matcher);
+      }
       for (const hook of group.hooks || []) {
         for (const arg of hook.args || []) {
           const script = arg.replace("${CLAUDE_PLUGIN_ROOT}/", "");

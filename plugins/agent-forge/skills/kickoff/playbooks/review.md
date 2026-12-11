@@ -69,6 +69,8 @@ Then stop. Do not write the plan. Do not start implementing. If the owner is awa
 
 Record each decision in the document's 决策结果 section: what was chosen, who decided (你 / 实测 / 我代定), the date, and any condition.
 
+If the owner overturns your recommendation because your reasoning had a hole — a constraint you missed, a fact you got wrong — record it in `.agent_doc/learnings.md` with the `learnings` skill (source `owner-overturn`). A different taste is only a decision, not a learning.
+
 If the owner changes the rubric or overturns a rejected option, re-score that decision only — ask the judge again — and note it.
 
 If the reply raises a new decision, go back to Phase 2 for that one decision only.

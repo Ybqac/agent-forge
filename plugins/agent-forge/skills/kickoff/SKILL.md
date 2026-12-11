@@ -44,6 +44,7 @@ Record the phases in your todo list first, then do them one at a time. The full 
 ## Where things live
 
 - Kickoff home: `.agent_doc/plans/<slug>/` — `state.md`, `briefs/`, `reports/`, `spikes/`. Working state; never injected at session start.
+- Corrections the owner gave: `.agent_doc/learnings.md`. Its active rules arrive with the injected context; cite the ones that touch this request in the constraint card.
 - Documents for the owner: `01-decompose.md`, `02-review.md`, `03-plan.md` — where the project keeps its design docs (check `.agent_doc/conventions.md`); otherwise `.doc/plans/<slug>/`.
 - `<slug>`: short kebab-case English derived from the request.
 - The documents keep the fixed Chinese headings of the templates (`references/doc-templates.md`), because `check-review.mjs` reads them. The prose inside follows the owner's language.

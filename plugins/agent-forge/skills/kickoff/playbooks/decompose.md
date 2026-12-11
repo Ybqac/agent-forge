@@ -8,17 +8,18 @@ Playbooks carry no numbers, so they cannot be mistaken for the documents they he
 
 ## 1. Read the project's memory, not the whole project
 
-Read what the logbook injected (`.agent_doc/INDEX.md`, `active.md`), then `tech.md`, `conventions.md` and `decisions.md` if they exist. If `.agent_doc/` exists but nothing was injected, read `INDEX.md` and `active.md` yourself.
+Read what the logbook injected (`.agent_doc/INDEX.md`, `active.md`, the rules in force from `learnings.md`), then `tech.md`, `conventions.md` and `decisions.md` if they exist. If `.agent_doc/` exists but nothing was injected, read `INDEX.md`, `active.md` and the active entries of `learnings.md` yourself.
 
 From them build the **constraint card** — the list every explorer receives:
 
 - **Hard constraints** (C1, C2, …): what the project cannot or will not do.
 - **Conventions** (K1, K2, …): how this project does things.
 - **Past decisions** that touch this request, with date and path.
+- **Corrections** (L1, L2, …): active learnings that touch this request. One already covers a decision here → it is 惯例, not a new choice.
 
 *Why:* explorers should not each rediscover the project's rules, and an option that breaks one must be visibly flagged rather than silently dropped. Pointers, not content — cite file paths, not paragraphs.
 
-Example (a project with a logbook): `C1 native binaries are blocked by policy → no dependency that ships one (.agent_doc/tech.md)`; `K1 contracts change in packages/shared first (.agent_doc/conventions.md)`; `2026-11-22 product pivot (.agent_doc/decisions.md)`.
+Example (a project with a logbook): `C1 native binaries are blocked by policy → no dependency that ships one (.agent_doc/tech.md)`; `K1 contracts change in packages/shared first (.agent_doc/conventions.md)`; `2026-11-22 product pivot (.agent_doc/decisions.md)`; `L2 never special-case the export route (.agent_doc/learnings.md)`.
 
 No logbook? Skim the README, package manifests, CI and lint config. Write the card from what you found and mark it `薄：项目没有日志簿`.
 
