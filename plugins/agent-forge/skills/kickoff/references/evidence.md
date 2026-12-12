@@ -29,9 +29,9 @@ If the baseline cannot be measured here — a tool is missing, a policy blocks i
 
 ## When measurement ends
 
-- **Clear winner outside the noise** → the decision is settled by measurement. Record it under 已由实测定下的事. The owner is informed, not asked.
+- **Clear winner outside the noise** → the decision is settled by measurement. Record it under 已由实测定下的事. The owner is told, at the next stop — not asked.
 - **Within the noise** → measurement has nothing more to say. Demote the decision to 偏好 and hand the owner the numbers with the tie stated plainly.
-- **Could not measure** → say why, and what it would take. Usually an install — the owner's decision.
+- **Could not measure** → say why, and what it would take. Usually an install — the owner's decision: ask, one question, one stop.
 
 ## Prototype rules
 

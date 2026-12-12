@@ -1,5 +1,5 @@
 # Architecture
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
 ## Components
 ```
@@ -13,7 +13,7 @@ plugins/agent-forge/
 │     ├─ SKILL.md                   # principles, flow, budgets (capped at 150 lines)
 │     ├─ playbooks/{decompose,explore,review,plan}.md
 │     ├─ references/                # lenses, rubric, brief, option-fields, doc-templates, evidence, host-differences
-│     └─ scripts/check-review.mjs   # structural check for a kickoff review
+│     └─ scripts/check-review.mjs   # structure, evidence trails and the one-item-per-stop rule; `--final` gates the plan
 ├─ commands/
 │  ├─ kickoff.md                    # /kickoff <需求>
 │  └─ log/{init,session,refresh,correction}.md
@@ -25,12 +25,15 @@ plugins/agent-forge/
 ZCode-only folders carry no default name: Cursor discovers a plugin's default folders on its own and would otherwise load ZCode-formatted hooks and agents as its own.
 
 ## Kickoff flow
-`/kickoff` sizes the request first. A small change takes a fast path (short review, no explorers). Otherwise:
+`/kickoff` sizes the request first. A small change takes a fast path (short review, no explorers, one go-ahead). Otherwise it is a brainstorm with one item per stop:
 
-1. **Decompose** → `01-decompose.md`: constraint card from the project's logbook, features F001…, decision points D1… classified 惯例 / 实证 / 偏好 / 不可逆.
-2. **Explore**: baseline, terminology, rubric; scouts (one lens each) and spikers (one prototype each) receive archived briefs; raw reports are archived.
-3. **Review** → `02-review.md`: finalists with fixed fields, an independent judge, a reader check, `check-review.mjs`, then a hard stop for the owner.
-4. **Plan** → `03-plan.md`: decisions recorded, ADRs, tasks with exact interfaces, logbook entry.
+1. **Decompose** → `01-decompose.md`: constraint card from the project's logbook, features F001…, decision points D1… classified 惯例 / 实证 / 偏好 / 不可逆 and listed in the order they will be decided (the roll).
+2. **Ask** — one question per stop: what only the owner knows, and changes the options, is asked before the exploration it shapes; the answers are quoted verbatim under 问过你的事. `02-review.md` starts here with the scope and the roll (`决策结果`, one row per decision, every row 还没轮到).
+3. **Decide** — one decision per stop, for each 偏好 and 不可逆 row in roll order: terms, rubric, scouts (one lens each) and spikers (one prototype each) for that decision only → finalists with fixed fields → `check-review.mjs` → stop → the owner's answer goes into the roll. A 实证 row is settled by measurement and a 惯例 row by convention; both are told at the next stop, not asked.
+4. **Finish**: one reader check over the whole log; its owner-only questions are asked one at a time; `check-review.mjs --final`.
+5. **Plan** → `03-plan.md`: decisions recorded, ADRs, tasks with exact interfaces, logbook entry.
+
+`state.md` carries `waiting_on`, the one item the owner owes an answer to, so a stop survives a lost context. An answer that undermines an earlier decision sends only that decision back through step 3.
 
 Working state lives in the project being planned: `.agent_doc/plans/<slug>/` with `state.md`, `briefs/`, `reports/`, `spikes/`.
 
@@ -39,7 +42,7 @@ Working state lives in the project being planned: `.agent_doc/plans/<slug>/` wit
 |---|---|---|
 | `forge-scout` | read-only research through one lens | GLM-5.3-Flash |
 | `forge-spiker` | one throwaway prototype, one measurement | GLM-5.3-Flash |
-| `forge-judge` | scores the review; reads it as owner and as engineer | GLM-5.3 |
+| `forge-judge` | scores one 不可逆 or uncertain decision; reads the finished decision log as owner and as engineer | GLM-5.3 |
 
 All three use `thoughtLevel: high`. The two agent folders share one body per agent; `node scripts/validate.mjs --fix-agents` copies bodies from `agents-zcode/` to `agents-cursor/`. When an agent type is missing from the session, the skill falls back to a general subagent with the agent's rules pasted into the brief.
 

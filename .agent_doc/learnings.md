@@ -1,5 +1,5 @@
 # Learnings — corrections the owner gave
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 > The active rules below are injected at every session start (ZCode) or read at the start of a task (Cursor).
 
 ## Entries
@@ -54,6 +54,20 @@ applies-beyond-project: true
 - **Applies when**: any brief that asks a subagent to fetch from the network
 - **Recurred**: 0 (last —)
 - **Source**: self · 2026-12-11
+
+### L005 · When a push or any SSH command is the next step, give the owner the commands to run
+status: active
+kind: process
+date: 2026-12-12
+- **What I got wrong**: After `git push origin main` was reset three times, I started to check GitHub's host key and push over port 443 myself, with the owner's SSH key, instead of handing the step over.
+- **What you said**: “你给我命令，我自己执行”
+- **From now on**: When a push, a fetch or any SSH command is the next step, give the owner the exact commands and wait. Do not run it, even when the commit and the push were authorised.
+- **Why**: 未给
+- **Applies when**: pushing, fetching or using SSH on the owner's machine
+- **Recurred**: 0 (last —)
+- **Source**: owner-stated · 2026-12-12
+applies-beyond-project: true
+- **The scope is my reading**: the words were said about that one push. I extended them to every push, fetch and SSH command. Narrow or retire the entry if that is too wide.
 
 ## Retired
 

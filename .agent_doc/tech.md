@@ -1,5 +1,5 @@
 # Tech Context
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
 ## Runtime
 - ZCode Desktop (win32, Git Bash shell). Hooks call `node` (v22.11.0 on PATH) — hard dependency.
@@ -19,6 +19,8 @@ Last updated: 2026-12-11
 - Template vars in hook commands/args: `${CLAUDE_PLUGIN_ROOT}`, `${CLAUDE_PROJECT_DIR}`, `${CLAUDE_SESSION_ID}`. No transcript path exposed.
 - Component paths are validated: absolute or escaping paths are rejected.
 - Local marketplace: `plugins/marketplace.json` + plugin subfolder; the user adds the `plugins/` folder in the UI. Source edits are NOT hot-reloaded (refresh market → Update).
+- Installed copies are cached one folder per version: `%USERPROFILE%\.zcode\cli\plugins\cache\agent-forge\agent-forge\0.2.0\` was present on 2026-12-12 (directory listing only). So a fix that keeps the version number does not reach the installed plugin — reasoned from the layout, not tested; every source change ships with a version bump.
+- `AskUserQuestion` (read from a subagent's tool schema on 2026-12-12; not yet seen in a live kickoff): 1–4 questions per call, each with a header of at most 12 characters, a question and 2–4 options (label, description, optional preview); free text is always available through "Other". The kickoff skill asks one question per call, even though the tool takes more.
 - `zcode plugins validate <plugin>` runs the loader's validation. The CLI entry needs a Node with built-in `node:sqlite`; on this machine: `node --experimental-sqlite <ZCode>/resources/glm/zcode.cjs plugins validate <plugin>` (ZCode CLI 0.18.0). It reports "Plugin manifest is valid" for v0.1.0 and v0.2.0.
 - Installing or registering a marketplace is the user's action, never the agent's.
 

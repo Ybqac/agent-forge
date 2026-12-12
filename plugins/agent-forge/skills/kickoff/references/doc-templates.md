@@ -2,25 +2,34 @@
 
 Skeletons for the three kickoff documents and the state file. Keep the fixed Chinese headings exactly as written: `check-review.mjs` finds sections and fields by them. The prose inside follows the owner's language.
 
+`02-review.md` is written in pieces, one item per stop. Read its notes before you write one.
+
 ## `state.md`
 
-Lives at `.agent_doc/plans/<slug>/state.md`. Updated at the end of every phase; `/kickoff 继续` starts from here.
+Lives at `.agent_doc/plans/<slug>/state.md`. Updated at every stop and at every phase change; `/kickoff 继续` starts from here.
 
 ````markdown
 # Kickoff state — <slug>
 
-- phase: decompose | explore | review | plan | done
+- phase: decompose | ask | explore | review | plan | done
 - size: small | project
 - doc_dir: <文档所在目录>
 - budget: used <n> / 12
 - fallback: <无 | 哪个 agent 退回了通用子 agent，原因>
+- waiting_on: <无 | Q2 | D3>
 - updated: YYYY-MM-DD
+
+`waiting_on` names the one item the owner owes an answer to right now. It is never two.
 
 ## 决策
 
-| 决策 | 类别 | 状态 | 备注 |
-|---|---|---|---|
-| D1 | 实证 | 已测（E1） | |
+| 决策 | 类别 | 顺序 | 状态 | 备注 |
+|---|---|---|---|---|
+| D1 | 实证 | 1 | 实测定（E1） | |
+| D2 | 不可逆 | 2 | 等你敲定 | 推荐 方案 B；见 02-review.md |
+| D3 | 偏好 | 3 | 还没轮到 | 等 D2 定了再探索 |
+
+状态：还没轮到 / 探索中 / 等你敲定 / 已定 / 实测定 / 按惯例 / 不用定了
 
 ## 已派出的探索者
 
@@ -30,7 +39,7 @@ Lives at `.agent_doc/plans/<slug>/state.md`. Updated at the end of every phase; 
 
 ## 下一步
 
-- <接下来做什么>
+- <owner 一回答就做的事，一行>
 ````
 
 ## `01-decompose.md`
@@ -62,6 +71,8 @@ Lives at `.agent_doc/plans/<slug>/state.md`. Updated at the end of every phase; 
 
 ## 拆解
 
+<只有 owner 能补的缺口写 [待澄清]，问过之后回填；其余缺口留着，当已知空白。>
+
 ### 块 a：<名>
 
 #### F001：<名>
@@ -78,7 +89,11 @@ Lives at `.agent_doc/plans/<slug>/state.md`. Updated at the end of every phase; 
 |---|---|---|---|---|---|
 | D1 | … | 实证 | 实验能定 | 实测 | 低 |
 
+行按敲定顺序排列；`02-review.md` 的「决策结果」照此写。
+
 ## 评分标准（探索者看不到）
+
+<轮到哪个决策，才写哪个决策的评分标准。>
 
 ### D1
 
@@ -96,6 +111,8 @@ Lives at `.agent_doc/plans/<slug>/state.md`. Updated at the end of every phase; 
 
 ## 术语
 
+<轮到哪个决策，才校准哪个决策的术语。>
+
 | 决策 | 本领域的说法 | 相邻领域 | 出处（已打开确认） |
 |---|---|---|---|
 | D1 | … | … | … |
@@ -103,14 +120,14 @@ Lives at `.agent_doc/plans/<slug>/state.md`. Updated at the end of every phase; 
 
 ## `02-review.md`
 
-The decision document. The header block, every section heading and every field name are fixed.
+The decision document, written in pieces: one question or one decision per stop. The header block, every section heading and every field name are fixed. What follows is the document midway — one decision made, one on the table, one not reached yet.
 
 ````markdown
 # <需求名> 方案评审
 
-> **状态**：🚧 待你敲定
+> **状态**：🚧 进行中
 > **路径**：完整流程
-> **速览**：要决定 D1 和 D2，分别推荐 ___。回复“全部按推荐”，或逐条改。
+> **速览**：现在只决定一件事：D2（<问题>），推荐 方案 A。之后还有 D3。回复选项，或用你自己的话说。
 > **本次用了什么**：<模型> × <路数>，耗时 <…>
 
 ## 需求与范围
@@ -132,18 +149,33 @@ The decision document. The header block, every section heading and every field n
 | 编号 | 约束 | 来源 |
 |---|---|---|
 | C1 | … | `.agent_doc/tech.md` |
+| C2 | …（你在 Q1 的回答） | 问过你的事 Q1 |
+
+### 问过你的事
+
+| 编号 | 我问了什么 | 你的回答 | 它改变了什么 | 日期 |
+|---|---|---|---|---|
+| Q1 | … | “…” | D1 的候选范围 | YYYY-MM-DD |
 
 ### 假设与默认值
 
 | 编号 | 假设或默认值 | 理由 | 谁定的 |
 |---|---|---|---|
-| A1 | … | … | 我代定 |
+| A1 | …（小问题） | … | 我代定 |
 
 ### 待澄清
 
 - [待澄清：…]
 
 ## 待你决定的决策
+
+### 决策结果
+
+| 决策 | 类别 | 选了什么 | 谁定的 | 日期 | 条件 |
+|---|---|---|---|---|---|
+| D1 | 偏好 | 方案 B | 你 | YYYY-MM-DD | |
+| D2 | 不可逆 | 等你敲定 | | | |
+| D3 | 偏好 | 还没轮到 | | | |
 
 ### D1：<问题>
 
@@ -196,12 +228,7 @@ The decision document. The header block, every section heading and every field n
 |---|---|---|
 | … | 汇报 03 | … |
 
-- **决策**：[ ] 按推荐　[ ] 选 ___　[ ] 其他：___
-
-### 决策结果
-
-| 决策 | 选了什么 | 谁定的 | 日期 | 条件 |
-|---|---|---|---|---|
+<轮到 D2 时，才在这里写它的 ### D2 块，写法同上；写完把台账里 D2 那一行改成「等你敲定」。>
 
 ## 已由实测定下的事
 
@@ -232,11 +259,18 @@ The decision document. The header block, every section heading and every field n
 Notes on the fixed parts:
 
 - **路径** is `完整流程` or `快路径`. The fast path drops `## 待你决定的决策` and `## 已由实测定下的事` and fills the feature table instead.
+- **状态** is `🚧 进行中` while anything is open and `✅ 已全部敲定` once `--final` passes (完整流程); `🚧 待你确认`, then `✅ 已确认` (快路径).
+- **速览** names the one item on the table now, and in one line what is still to come. It never offers a reply that settles several items.
+- **问过你的事** holds every question you asked, with the owner's answer word for word. A row is added when the question is asked and its answer filled in when the answer comes; at most one row is unanswered at a time. Nothing was asked → `（无）`.
+- **假设与默认值** holds 小问题 only, each with a reason, marked `我代定`. What only the owner knows is a question, never a row here. Nothing → `（无）`.
+- **决策结果** is the roll: one row per decision, in the order they will be decided, written when the document starts. 选了什么 is `还没轮到`, `等你敲定`, or what was decided — an option, `实测定：…`, `按惯例：…`, or `不用定了：<为什么>`. A 偏好 or 不可逆 row is decided by `你` alone (or `你让我定`, with their words).
+- A decision's `### D?` block is written when that decision is presented — never before it, never for two decisions at once.
 - **类别** is one of 惯例 / 实证 / 偏好 / 不可逆.
 - **评分标准** has three to six rows, numbered R1, R2, …
 - Each decision has two or more `#### 方案` blocks. Each block carries the eight fields in this order. `根本不同之处` states the mechanism that differs; `硬约束` is `符合 …` or `违反 C? —— …`. A violating option must also carry a `⚠ 注意` line, so it cannot slip past the owner.
+- **评分表** has one row per option for you, and one per option for the independent judge whenever one was sent.
 - **证据** uses bracket labels only: `[实测 E1]`, `[推断 <出处>]`, `[猜测]`. A 实测 label must point to an E-block that exists.
-- A section that genuinely has nothing says `（无）` on its own line. An empty section does not pass.
+- A section that genuinely has nothing says `（无）` on its own line; one that nothing has reached yet says `（无：还没轮到）`. An empty section does not pass.
 
 ## Fast-path `02-review.md`
 
@@ -266,11 +300,15 @@ Notes on the fixed parts:
 |---|---|---|
 | C1 | … | … |
 
+### 问过你的事
+
+（无：需求已经说清）
+
 ### 假设与默认值
 
 | 编号 | 假设或默认值 | 理由 | 谁定的 |
 |---|---|---|---|
-| A1 | … | … | 我代定 |
+| A1 | …（小问题） | … | 我代定 |
 
 ### 待澄清
 

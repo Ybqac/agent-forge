@@ -312,6 +312,10 @@ function checkPluginFiles() {
   const fixturesDir = path.join(root, "scripts", "fixtures");
   const fixture = readText(path.join(fixturesDir, "review-ok.md"));
   check("check-review.mjs accepts its good fixture", checkReview(fixture, { root: fixturesDir }).ok);
+  check("check-review.mjs passes the good fixture through the --final gate", checkReview(fixture, { root: fixturesDir, final: true }).ok);
+  // A review that hands over every decision at once is what v0.3.0 removed; the checker must keep rejecting it.
+  const batch = readText(path.join(fixturesDir, "review-batch-broken.md"));
+  check("check-review.mjs rejects a review that hands over everything at once", !checkReview(batch, { root: fixturesDir }).ok);
 }
 
 // ---------- run ----------

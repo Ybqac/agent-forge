@@ -1,10 +1,16 @@
-# Phase 4 — Decide and plan
+# Phase 4 — Plan
 
-Goal: turn the chosen options into a plan an engineer who has never seen this conversation can execute — and write the outcome where the project will remember it.
+Goal: turn the options the owner chose, one by one, into a plan an engineer who has never seen this conversation can execute — and write the outcome where the project will remember it.
 
 ## 1. Confirm that the decisions are recorded
 
-`02-review.md` must have a 决策结果 for every decision. If anything is still open, ask now, once, listing the open items. Do not plan around an open decision.
+Every row of the roll in `02-review.md` is decided and the owner's. The gate is mechanical:
+
+```
+node scripts/check-review.mjs <path-to-02-review.md> --final
+```
+
+It must pass. It fails while a question is unanswered or a row is still 还没轮到 or 等你敲定. Do not plan around an open item, and do not close one now on the owner's behalf: take that one item back through `review.md`.
 
 ## 2. Write the ADRs
 

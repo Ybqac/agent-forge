@@ -1,10 +1,10 @@
 {
   "name": "agent-forge",
-  "version": "0.2.0",
-  "description": "Kickoff planning before any code: decompose a feature or project, send low-cost explorers after structurally different approaches (measured with throwaway prototypes), and hand the owner a review to decide on. Bundles the Agent Logbook (.agent_doc/ + .doc/) with a mistake notebook, so a correction is not repeated.",
+  "version": "0.3.0",
+  "description": "Kickoff planning before any code: decompose a feature or project, ask what only the owner knows instead of assuming it, then take the decisions one at a time — low-cost explorers compare structurally different approaches behind the scenes (measured with throwaway prototypes), the owner sees the few finalists and decides each one, and an implementation plan follows. Bundles the Agent Logbook (.agent_doc/ + .doc/) with a mistake notebook, so a correction is not repeated.",
   "description_i18n": {
-    "en": "Kickoff planning before any code: decompose a feature or project, send low-cost explorers after structurally different approaches (measured with throwaway prototypes), and hand the owner a review to decide on. Bundles the Agent Logbook (.agent_doc/ + .doc/) with a mistake notebook, so a correction is not repeated.",
-    "zh-CN": "开工规划：先拆解需求，再派低成本探索者寻找结构不同的做法（用一次性原型实测），最后交一份由你敲定的方案评审。内含开发日志簿（.agent_doc/ 持久上下文 + .doc/ 迭代编年）和错题本，你纠正过的错不再重犯。"
+    "en": "Kickoff planning before any code: decompose a feature or project, ask what only the owner knows instead of assuming it, then take the decisions one at a time — low-cost explorers compare structurally different approaches behind the scenes (measured with throwaway prototypes), the owner sees the few finalists and decides each one, and an implementation plan follows. Bundles the Agent Logbook (.agent_doc/ + .doc/) with a mistake notebook, so a correction is not repeated.",
+    "zh-CN": "开工规划：先拆解需求，只有你知道的事先问清、不替你假定；然后一个决策一个决策地过——背后派低成本探索者比较结构不同的做法（用一次性原型实测），你只看多方对比后留下的少数方案，逐个敲定；最后出实施计划。内含开发日志簿（.agent_doc/ 持久上下文 + .doc/ 迭代编年）和错题本，你纠正过的错不再重犯。"
   },
   "author": { "name": "17959" },
   "skills": "./skills",

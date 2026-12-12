@@ -37,7 +37,7 @@ Two audiences: `.agent_doc/` is for agents (English, terse); `.doc/` is for the 
 | `archive/` | Overflowed active.md snapshots | When active.md exceeds cap | EN | — |
 | `.doc/INDEX.md` | Timeline of iterations | Every iteration | zh-CN | — |
 | `.doc/features/<slug>.md` | One living document per feature/effort | Every iteration on it | zh-CN | — |
-| `plans/<slug>/state.md` | One kickoff's working state: phase, budget used, open decisions. Not injected | At every kickoff phase change (the `kickoff` skill) | EN | ~40 lines |
+| `plans/<slug>/state.md` | One kickoff's working state: phase, budget used, the decisions and `waiting_on` (the one item the owner owes an answer to). Not injected | At every kickoff stop and phase change (the `kickoff` skill) | EN | ~40 lines |
 | `plans/<slug>/briefs/`, `reports/`, `spikes/` | What explorers were asked, what they answered, throwaway prototypes | During a `/kickoff` | mixed | — |
 | `learnings.md` | The mistake notebook: corrections the owner gave. Each entry heading is the rule | When the owner corrects you, or a check shows an earlier judgement was wrong (`learnings` skill) | mixed | 15 active rules |
 
