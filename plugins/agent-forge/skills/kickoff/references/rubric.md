@@ -43,7 +43,7 @@ Never invent a score to avoid `?`.
 
 ## Keeping it out of the briefs
 
-The orchestrator keeps rubrics in `01-decompose.md` (section 评分标准) and copies them into the review. Briefs for scouts and spikers do not quote them. The judge receives them with the review.
+Each decision's rubric is written at its turn, from everything the owner has answered by then. The orchestrator keeps rubrics in `01-decompose.md` (section 评分标准) and copies them into the review with the decision they belong to. Briefs for scouts and spikers do not quote them. The judge receives the rubric with the one decision it is asked to score.
 
 ## When the owner changes the rubric
 

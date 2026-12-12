@@ -1,5 +1,5 @@
 # Decisions (ADR-lite, append-only)
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
 ### 2026-11-22 — Plugin, not a bare skill
 Context: needed SessionStart auto-injection + slash commands; skills alone provide neither, and config-file hooks are disabled by default.
@@ -87,3 +87,13 @@ Consequences: detection is a keyword heuristic — a correction phrased another 
 Context: the owner chose project scope only.
 Decision: a clearly cross-project entry is flagged `applies-beyond-project: true` and listed for the owner; the agent never writes outside the project. An entry retires only when absorbed elsewhere, dropped by the owner, stale (a path that no longer exists) or contradicted by another active rule — the two flags gstack's `/learn` uses.
 Consequences: the same lesson may have to be given once per project; at two recurrences the rule is strengthened instead of repeated louder.
+
+### 2026-12-12 — Kickoff is a brainstorm: ask what only the owner knows, one item per stop (v0.3.0)
+Context: the first live `/kickoff` (“我想做一个游戏，首先需要先定架构，和我头脑风暴，最后定下来”) followed the skill exactly and produced the opposite of what the owner wanted. Rule 3 said "No questions up front. Always.", so the owner's context was assumed as A1–A4; eleven explorers ran in one batch (one for terms, nine for options, one judge); then one 531-line review put four decisions at a single hard stop with the shortcut “全部按推荐”. The owner: “记住，我说的是你和我头脑风暴，遇到需要决定的时候需要停下来询问我的，而不是一键全给我” … “所以应该是每个小的需求给出方案，或者需要决策都需要我来敲定（注意是多方对比后的多种方案选出，而不是将所有都给我）” … “现在你全部假定了，完全不符合我的预期”. This supersedes two parts of the 2026-12-10 entries above: "no clarification round; assumptions go in the review" and "hard stop until every decision is answered". The four classes, the finalists' fields, the evidence labels and the mechanical check stand.
+Decision: what only the owner knows is asked, never assumed — one question per stop, before the exploration it shapes. Defaults stay only for 小问题, listed under 假设与默认值. Decisions are taken one at a time in roll order: explore that decision behind the scenes, compare, show two or three structurally different finalists with one recommendation and the cost of reversing it, stop, record, next. No accept-all reply. `02-review.md` is a decision log written in pieces: a roll (决策结果) with one row per decision (还没轮到 / 等你敲定 / decided) and one block per decision, written when it is presented. `state.md` records `waiting_on`. An answer that undermines an earlier decision sends only that decision back.
+Consequences: the first options reach the owner only after their context has been asked, and a requirement with n owner decisions takes at least n stops. `check-review.mjs` gains the one-item-per-stop checks and a `--final` gate before the plan; the fast path, the fixtures and the tests changed with the format. Two readings in this entry are the fixing agent's, not the owner's words, and are flagged for the owner to overrule: decomposition and behind-the-scenes exploration stay (the sentence “我记得我给你的插件约束不是让你拆分需求，然后每个小的需求广撒网给方案” can also be read as rejecting both), and 惯例 / 实证 decisions are still settled without a stop and told at the next one.
+
+### 2026-12-12 — The judge is sent when it earns the wait
+Context: the judge used to score the whole review once, before the single stop. With one stop per decision, a judge pass on every routine 偏好 decision would add minutes to every wait.
+Decision: `forge-judge` scores every 不可逆 decision before it is shown, and any decision whose scoring the orchestrator is unsure of. A routine 偏好 with a clear ranking is shown with one score column, and 分歧 says that no judge was sent. One reader check over the finished decision log before the plan; its owner-only questions are asked one at a time.
+Consequences: two score columns are no longer guaranteed on every decision; the judge's brief names one D-number. Suggested by the coordinating agent, not said by the owner — flagged for the owner to overrule.

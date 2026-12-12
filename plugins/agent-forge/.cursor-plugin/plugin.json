@@ -1,8 +1,8 @@
 {
   "name": "agent-forge",
   "displayName": "Agent Forge",
-  "version": "0.2.0",
-  "description": "Kickoff planning before any code: decompose a feature or project, send low-cost explorers after structurally different approaches (measured with throwaway prototypes), and hand the owner a review to decide on. Bundles the Agent Logbook (.agent_doc/ + .doc/) with a mistake notebook, so a correction is not repeated.",
+  "version": "0.3.0",
+  "description": "Kickoff planning before any code: decompose a feature or project, ask what only the owner knows instead of assuming it, then take the decisions one at a time — low-cost explorers compare structurally different approaches behind the scenes (measured with throwaway prototypes), the owner sees the few finalists and decides each one, and an implementation plan follows. Bundles the Agent Logbook (.agent_doc/ + .doc/) with a mistake notebook, so a correction is not repeated.",
   "author": { "name": "17959" },
   "repository": "https://github.com/Ybqac/agent-forge",
   "keywords": ["kickoff", "planning", "exploration", "subagents", "logbook", "learnings"],
