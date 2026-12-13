@@ -110,11 +110,13 @@ node plugins/agent-forge/skills/kickoff/scripts/check-review.mjs <02-review.md �
 
 ## 探索者与模型
 
-| 子 agent | 做什么 | ZCode 里绑定的模型 |
+子 agent 绑什么模型不是本插件的硬性要求——下表的模型只是举例（写文档时的套餐），贵的给评审、便宜的给跑量是这个思路，具体绑什么按你的套餐和机器换即可。
+
+| 子 agent | 做什么 | 绑定模型（示例） |
 |---|---|---|
-| `forge-scout` | 只读调研，一次一个视角 | GLM-5.3-Flash |
-| `forge-spiker` | 写一次性原型并实测 | GLM-5.3-Flash |
-| `forge-judge` | 给不可逆的决策和拿不准的打分；全部定完后，把整份决策记录当读者读一遍 | GLM-5.3 |
+| `forge-scout` | 只读调研，一次一个视角 | 如 GLM-5.3-Flash |
+| `forge-spiker` | 写一次性原型并实测 | 如 GLM-5.3-Flash |
+| `forge-judge` | 给不可逆的决策和拿不准的打分；全部定完后，把整份决策记录当读者读一遍 | 如 GLM-5.3 |
 
 - ZCode 版在 `plugins/agent-forge/agents-zcode/`，每个文件头部的 `model` 行可以改。换机器或换套餐后如果模型不可用，技能会停下来告诉你要改哪一行。
 - Cursor 版在 `plugins/agent-forge/agents-cursor/`，默认 `model: inherit`（跟随主对话的模型），想绑定低成本模型就改这一行。
