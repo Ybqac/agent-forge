@@ -65,3 +65,14 @@
   - ⚠️ Cursor 侧没有实测；Cursor 有没有提问工具也没核实。
   - 游戏项目里 0.2.0 留下的 `state.md` 和 `02-review.md` 是旧格式，技能里写了怎么接着做。
   - 用户侧待办：提交、更新插件、重跑游戏的 kickoff。
+
+## 迭代 2026-12-13　✅
+- **一句话**：README【探索者与模型】的模型改为示例口径；逐文件核验 agent-logbook 0.3.0 已完整并入 agent-forge（无缺失），独立安装的日志簿插件可以卸载。
+- **背景**：主人要求把 agent-logbook 集成进 agent-forge，并要求【探索者与模型 子 agent】里的模型按示例给。核验对象 = 已安装的 dev-draft agent-logbook 0.3.0 vs 仓库 `plugins/agent-forge/` 合并副本。
+- **改动**：
+  - README：加说明句"绑什么模型不是硬性要求，下表只是举例"；表头改"绑定模型（示例）"，模型值加"如"前缀；下方"model 行可以改"要点保留
+  - 核验：commands/log 三命令、agent-doc SKILL、四个 hook 脚本逐文件 diff——差异全部为 forge 侧扩展（learnings 第 5 条、plans/learnings 表行、hooks-zcode 路径、/log:correction），0.3.0 无独有内容遗漏在合并副本之外
+  - 版本不动：根 README 不随插件分发，插件清单与市场保持 0.3.0
+- **文件**：`README.md`、`.agent_doc/active.md`
+- **决策**：无新决策——agent 文件里的绑定未动，只改文档口径；不记错题本（该节原本已写"model 行可以改"，属旧规则重申）
+- **遗留**：独立安装的 dev-draft agent-logbook 插件待主人在 设置→插件 卸载（两套 hook 双重注入会话上下文）；`fix/kickoff-one-item-per-stop` 分支实测 v0.3.0 后合 main

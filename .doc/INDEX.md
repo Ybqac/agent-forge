@@ -4,6 +4,7 @@
 
 | 日期 | 功能 | 一句话 | 状态 | 文档 |
 |---|---|---|---|---|
+| 2026-12-13 | 开工规划 | README 探索者模型改示例口径；核验 logbook 0.3.0 并入无缺失（独立日志簿插件可卸载） | ✅ | features/kickoff-planning.md |
 | 2026-12-12 | 开工规划 | v0.3.0：kickoff 改成逐个决策的头脑风暴——只有你知道的事先问，一个决策一次停，去掉“全部按推荐”；检查脚本加一次一件的检查；未提交，待安装实测 | 🚧 待试用 | features/kickoff-planning.md |
 | 2026-12-11 | 错题本 | v0.2.0：纠正记进 .agent_doc/learnings.md，生效规则开会话注入，消息像纠正时提醒；待安装实测 | 🚧 待试用 | features/learnings.md |
 | 2026-12-10 | 开工规划 | agent-forge v0.1.0：日志簿并入，新增 kickoff 技能（拆解、探索、评审、计划）；待安装试用 | 🚧 待试用 | features/kickoff-planning.md |
