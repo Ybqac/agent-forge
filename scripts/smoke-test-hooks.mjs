@@ -156,6 +156,8 @@ try {
     "kind: code",
     "### L004 · Heading without a status line",
     "kind: code",
+    "### L005 · Independent rule",
+    "status: active",
     "",
   ].join("\n"));
   r = run("session-start.mjs");
@@ -167,6 +169,8 @@ try {
     !ctx.includes("L002") && !ctx.includes("L003"), r.stdout.slice(-300));
   check("session-start: an entry without a status line is reported, not injected",
     /L004: no status line/.test(ctx) && !ctx.includes("[L004]"), r.stdout.slice(-300));
+  check("session-start: the next heading keeps its own status",
+    ctx.includes("- [L005] Independent rule"), r.stdout.slice(-300));
 
   fs.writeFileSync(learningsFile, ["## Entries", ...Array.from({ length: 16 }, (_, i) =>
     `### L${String(i + 1).padStart(3, "0")} · Rule number ${i + 1}\nstatus: active`)].join("\n"));
@@ -175,6 +179,24 @@ try {
   ctx = parsed.hookSpecificOutput?.additionalContext || "";
   check("session-start: injects at most 15 rules and counts the rest",
     ctx.includes("[L015]") && !ctx.includes("[L016]") && /1 more not injected/.test(ctx), r.stdout.slice(-300));
+
+  fs.writeFileSync(learningsFile, [
+    "### L001 · Missing status", "## Other section", "status: active",
+    `### L002 · ${"x".repeat(2501)}`, "status: active",
+    ...Array.from({ length: 16 }, (_, i) => `### L${100 + i} · Short rule ${i}\nstatus: active`),
+  ].join("\n"));
+  r = run("session-start.mjs");
+  ctx = parse(r).hookSpecificOutput.additionalContext;
+  const block = ctx.slice(ctx.indexOf("===== .agent_doc/learnings.md"));
+  check("session-start: status lookup stops at non-rule headings too",
+    block.includes("L001: no status line") && !block.includes("[L001]"), block.slice(-300));
+  check("session-start: skips oversized rules and fills all 15 slots with complete rules",
+    block.length <= 2500 && !block.includes("[L002]") && !block.includes("[L115]") &&
+    Array.from({ length: 15 }, (_, i) => `- [L${100 + i}] Short rule ${i}\n`).every((line) => block.includes(line)),
+    block.slice(-300));
+  check("session-start: counts both omissions and preserves the final reminder",
+    block.includes("[2 more not injected") &&
+    block.endsWith("When a rule's trigger matches what you are about to do, read its entry first."), block.slice(-300));
   fs.rmSync(learningsFile);
 
   // --- correction nudge (UserPromptSubmit) ---

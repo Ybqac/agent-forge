@@ -40,6 +40,15 @@ function display(text, limit, file) {
     : text;
 }
 
+function entryStatus(lines, start) {
+  for (const line of lines.slice(start, start + 3)) {
+    if (/^ {0,3}#{1,6}(?:\s|$)/.test(line)) break;
+    const status = /^status:\s*(\S+)/.exec(line);
+    if (status) return status[1];
+  }
+  return null;
+}
+
 // Active rules from learnings.md. Each entry heading is the rule ("### L003 · <rule>") and its
 // status line follows; candidates and retired entries never enter the context window.
 function activeRules(text) {
@@ -49,11 +58,40 @@ function activeRules(text) {
   for (let i = 0; i < lines.length; i++) {
     const m = /^### (L\d+) · (.+)$/.exec(lines[i]);
     if (!m) continue;
-    const status = lines.slice(i + 1, i + 4).map((l) => /^status:\s*(\S+)/.exec(l)).find(Boolean);
-    if (status && status[1] === "active") rules.push(`- [${m[1]}] ${m[2]}`);
+    const status = entryStatus(lines, i + 1);
+    if (status === "active") rules.push(`- [${m[1]}] ${m[2]}`);
     else if (!status) broken.push(m[1]);
   }
   return { rules, broken };
+}
+
+function rulesBlock({ rules, broken }) {
+  if (!rules.length && !broken.length) return null;
+  const warning = (ids) => `... [${ids}: no status line — not injected; fix the entry]`;
+  const render = (selected, ids) => {
+    const omitted = rules.length - selected.length;
+    return [
+      "===== .agent_doc/learnings.md — rules in force (corrections the owner gave) =====",
+      ...(rules.length ? selected : ["(no active rules)"]),
+      ...(omitted ? [`... [${omitted} more not injected — merge or retire at /log:refresh]`] : []),
+      ...(broken.length ? [warning(ids)] : []),
+      "When a rule's trigger matches what you are about to do, read its entry first.",
+    ].join("\n");
+  };
+  const ids = broken.join(", ");
+  const label = render([], ids).length <= RULES_CHAR_CAP ? ids : `${broken.length} entries`;
+  // All rules may fit only when the omission notice disappears.
+  const first = render(rules.slice(0, RULE_CAP), label);
+  if (first.length <= RULES_CHAR_CAP) return first;
+
+  let selected = [];
+  for (const rule of rules) {
+    if (selected.length === RULE_CAP) break;
+    if (rule.length > RULES_CHAR_CAP) continue;
+    const next = [...selected, rule];
+    if (render(next, label).length <= RULES_CHAR_CAP) selected = next;
+  }
+  return render(selected, label);
 }
 
 const index = display(readDoc("INDEX.md"), 2500, "INDEX.md");
@@ -61,20 +99,7 @@ const activeRaw = readDoc("active.md");
 const active = display(activeRaw, 9000, "active.md");
 
 const learningsRaw = readDoc("learnings.md");
-const { rules, broken } = learningsRaw == null ? { rules: [], broken: [] } : activeRules(learningsRaw);
-const rulesBlock =
-  rules.length === 0 && broken.length === 0
-    ? null
-    : [
-        "===== .agent_doc/learnings.md — rules in force (corrections the owner gave) =====",
-        ...(rules.length ? rules.slice(0, RULE_CAP) : ["(no active rules)"]),
-        ...(rules.length > RULE_CAP
-          ? [`... [${rules.length - RULE_CAP} more not injected — merge or retire at /log:refresh]`]
-          : []),
-        ...(broken.length ? [`... [${broken.join(", ")}: no status line — not injected; fix the entry]`] : []),
-        "When a rule's trigger matches what you are about to do, read its entry first.",
-      ].join("\n");
-const rulesOut = display(rulesBlock, RULES_CHAR_CAP, "learnings.md");
+const rulesOut = learningsRaw == null ? null : rulesBlock(activeRules(learningsRaw));
 
 // Oversize self-check: warn when active.md has outgrown its injection budget.
 const activeLines = activeRaw ? activeRaw.split("\n").length : 0;
